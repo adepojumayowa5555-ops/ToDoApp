@@ -1,0 +1,19 @@
+# Environment variables & secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Vercel local CLI state
+.vercel
+
+# Dependencies
+node_modules/
+
+# Local JSON storage from legacy server.js
+data/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Tasks</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-group">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="header-title-row">
+            <h1>Tasks</h1>
+            <span id="live-indicator" class="live-badge" title="Live sync active">
+              <span class="live-dot"></span>
+              <span id="live-text">Live</span>
+            </span>
+          </div>
+          <p class="subtitle" id="current-date">Today's Focus</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Share Workspace Button -->
+        <button id="share-btn" class="header-btn" title="Copy shareable workspace link">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span class="btn-text">Share</span>
+        </button>
+
+        <!-- Member Name Pill -->
+        <button id="author-btn" class="header-btn member-pill" title="Set your display name">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="author-display">You</span>
+        </button>
+
+        <!-- Dark/Light Theme Button -->
+        <button id="theme-toggle" class="header-btn icon-only" aria-label="Toggle theme" title="Toggle dark mode">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Workspace Banner -->
+    <div class="workspace-bar">
+      <div class="workspace-info">
+        <span class="workspace-label">Workspace:</span>
+        <span id="workspace-name" class="workspace-tag">general</span>
+      </div>
+      <button id="switch-workspace-btn" class="text-link-btn">Switch / New</button>
+    </div>
+
+    <!-- Main Card -->
+    <main class="todo-card">
+      <!-- Add Task Input Form -->
+      <form id="todo-form" class="todo-input-bar">
+        <div class="input-primary-row">
+          <input 
+            type="text" 
+            id="todo-input" 
+            placeholder="Add a new task..." 
+            autocomplete="off" 
+            maxlength="160"
+            required
+          />
+          <button type="submit" id="add-btn" class="btn-primary" aria-label="Add task">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add</span>
+          </button>
+        </div>
+
+        <!-- Task Metadata Options (Priority & Due Date) -->
+        <div class="input-options-row">
+          <div class="meta-field">
+            <label for="priority-select">Priority:</label>
+            <select id="priority-select" class="select-chip">
+              <option value="medium" selected>⚡ Medium</option>
+              <option value="high">🔥 High</option>
+              <option value="low">🌱 Low</option>
+            </select>
+          </div>
+
+          <div class="meta-field">
+            <label for="due-date-input">Due Date:</label>
+            <input type="date" id="due-date-input" class="date-chip" />
+          </div>
+        </div>
+      </form>
+
+      <!-- Filter Controls & Sorting -->
+      <div class="controls-bar">
+        <div class="filter-group-left">
+          <div class="filter-tabs" role="tablist">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Done</button>
+          </div>
+
+          <!-- Priority Filter -->
+          <select id="priority-filter" class="filter-select" title="Filter by priority">
+            <option value="all">All Priorities</option>
+            <option value="high">High Only</option>
+            <option value="medium">Medium Only</option>
+            <option value="low">Low Only</option>
+          </select>
+
+          <!-- Sort Select -->
+          <select id="sort-select" class="filter-select" title="Sort tasks">
+            <option value="created">Newest</option>
+            <option value="priority">Priority (High → Low)</option>
+            <option value="due">Due Date</option>
+          </select>
+        </div>
+
+        <button id="clear-completed-btn" class="clear-btn" title="Clear all completed tasks">
+          Clear Done
+        </button>
+      </div>
+
+      <!-- Task List -->
+      <ul id="todo-list" class="todo-list">
+        <!-- Rendered dynamically via app.js -->
+      </ul>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </div>
+        <p class="empty-title">No tasks found</p>
+        <p class="empty-desc">Create a task above or switch your filters!</p>
+      </div>
+
+      <!-- Card Footer Stats -->
+      <footer class="card-footer">
+        <span id="items-left">0 tasks left</span>
+        <span class="footer-tip">Press <kbd>Enter</kbd> to add</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
