@@ -1,0 +1,9 @@
+# Exclude backend/local-only files from Vercel static deployment
+server.js
+supabase/
+Start App.bat
+Open App (Direct in Browser).html
+.env
+.env.*
+data/
+node_modules/

@@ -257,10 +257,13 @@ async function fetchTodos() {
     try {
       const res = await fetch(`/api/todos?workspace=${encodeURIComponent(currentWorkspace)}`);
       if (res.ok) {
-        todos = await res.json();
-        isServerConnected = true;
-        render();
-        return;
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          todos = data;
+          isServerConnected = true;
+          render();
+          return;
+        }
       }
     } catch (err) {
       console.warn('Server not responding, falling back to localStorage.');
